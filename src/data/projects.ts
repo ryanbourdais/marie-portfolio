@@ -605,7 +605,7 @@ export const projects: Record<string, Project> = {
       }
     ],
     pdf: {
-      url: "/projects/aspen_st/aspen_st.pdf",
+      url: "/projects/aspen_st/Aspen_st.pdf",
       title: "Aspen Street Project Documentation"
     }
   },

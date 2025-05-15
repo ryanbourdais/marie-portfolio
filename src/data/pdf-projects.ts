@@ -68,7 +68,7 @@ export const pdfProjects: Record<string, PDFProject> = {
       'Construction documentation',
     ],
     heroImage: {
-      url: '/projects/joseph_st/renders/hero.jpeg',
+      url: '/projects/joseph_st/renders/Hero.jpeg',
       alt: 'Outdoor Renovation',
     },
     imageGroups: [
