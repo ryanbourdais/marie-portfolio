@@ -29,7 +29,7 @@ const contactInfo = [
   {
     icon: <MapPin className="w-6 h-6" />,
     label: "Location",
-    value: "New Orleans, LA"
+    value: "Covington, LA"
   },
   {
     icon: <Clock className="w-6 h-6" />,

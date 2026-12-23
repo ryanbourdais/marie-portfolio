@@ -18,10 +18,10 @@ interface LightboxProps {
 export function Lightbox({ images, initialIndex, isOpen, onClose }: LightboxProps) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex)
 
-  // Reset current index when initial index changes
+  // Start from the clicked image every time the lightbox opens
   useEffect(() => {
     setCurrentIndex(initialIndex)
-  }, [initialIndex])
+  }, [initialIndex, isOpen])
 
   // Handle keyboard navigation
   useEffect(() => {

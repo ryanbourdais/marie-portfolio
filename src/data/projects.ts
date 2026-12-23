@@ -14,7 +14,7 @@ interface ProjectSection {
 }
 
 interface ImageGroup {
-  layout: 'stack' | 'row'  // stack = vertical, row = horizontal
+  layout: 'stack' | 'row' | 'gallery'  // stack = vertical, row = horizontal, gallery = photo collage
   images: {
     url: string
     alt: string
@@ -32,12 +32,15 @@ export interface Project {
   id: string
   title: string
   category: string
-  location: string
-  year: string
+  footnote?: string  // Small print below the images
+  overviewTitle?: string  // Replaces the "Project Overview" heading
+  location?: string
+  year?: string
   description: string
   sections?: ProjectSection[]
   services: string[]
   collaborators?: Collaborator[]
+  coverImage?: { url: string; alt: string }  // Defaults to the first image
   imageGroups: ImageGroup[]
   technicalDrawings?: TechnicalDrawing[]
   pdf?: {
@@ -692,6 +695,188 @@ export const projects: Record<string, Project> = {
       }
 
     ]
+  },
+  'productions-gallery': {
+    id: 'productions-gallery',
+    title: "Productions Gallery",
+    category: "Productions",
+    overviewTitle: "Scenic design work with See Hear Productions",
+    footnote: "All photos are sourced from publicly available photos taken by event photographers at events put together by See Hear Productions and Curated Events. Photos © their respective photographers.",
+    description: "As a scenic designer, I turn clients' ideas and concepts into set pieces that can be built on a tight timeline. Some are concepted, designed, and produced in under two days. Many projects begin with an AI-generated image, which I reimagine in 3D to fit the constraints of the event space. I program the CNC machine that cuts every piece, and draw assembly instructions for each one, including those put together on site. My tools for this work are Aspire, Vectorworks, and Visio.",
+    services: [],
+    coverImage: {
+      url: "/projects/productions_gallery/15.jpg",
+      alt: "Floral canopy with a leaf-patterned valance and white lanterns"
+    },
+    imageGroups: [
+      {
+        layout: 'gallery',
+        // Every five images form a collage block: large, tall, short, short, tall.
+        // Any left over share an even row at the end
+        images: [
+          {
+            url: "/projects/productions_gallery/3.jpg",
+            alt: "Dinner tables beside a stage with a city skyline backdrop",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/1.jpg",
+            alt: "Walnut Room entrance with fluted columns, sconces and navy drapery",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/2.jpg",
+            alt: "Dancers in gold costumes performing a kick line on stage",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/5.jpg",
+            alt: "Sage green bar with arched shelving and floral arrangements",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/4.jpg",
+            alt: "Backlit sculptural wood wall panels above candlelit dining tables",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/8.jpg",
+            alt: "Concert stage in red light with a neon bottle outline and Jack Daniel's signage",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/10.jpg",
+            alt: "Live band on a coral stage beneath an oversized lantern and string lights",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/6.jpg",
+            alt: "Reception lounge with hanging ribbons, greenery and a sage green bar",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/9.jpg",
+            alt: "Concert stage in white light with a neon bottle outline and Jack Daniel's signage",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/31.webp",
+            alt: "Clear-roof event pavilion exterior with a flower-framed entrance",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/13.jpg",
+            alt: "Draped tent with a suspended floral installation and tiered cake",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/11.jpg",
+            alt: "Blue and white floral table setting with a cobalt shelving display",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/12.jpg",
+            alt: "Concert hall reception with chandeliers and a blue and white patterned dance floor",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/14.jpg",
+            alt: "Green draped tent ceiling above long reception tables",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/15.jpg",
+            alt: "Floral canopy with a leaf-patterned valance and white lanterns",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/17.jpg",
+            alt: "Stage with a speaker wall and illuminated JAX booth",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/19.jpg",
+            alt: "Building exterior at dusk with an illuminated JAX sign",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/18.jpg",
+            alt: "Brick entrance with illuminated steps, lanterns and a neon sign",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/16.jpg",
+            alt: "Close-up of a metallic wall fitted with speaker cones",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/20.jpg",
+            alt: "Singer performing on a stage with a draped, gold-trimmed arch",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/23.jpg",
+            alt: "Long dining tables with colorful florals in front of a lodge-style bar",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/25.jpg",
+            alt: "Teal fluted bar with an arched shelf and red florals",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/21.jpg",
+            alt: "Monogrammed stage with gold trim beside a crystal chandelier",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/22.jpg",
+            alt: "Crystal chandelier above a monogrammed stage and patterned dance floor",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/24.jpg",
+            alt: "Tall yellow floral arrangement above a bar",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/30.jpg",
+            alt: "Circular white bar with a large floral centerpiece in a concert hall",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/28.jpg",
+            alt: "Orange bar with a stacked firewood front and marquee-light horseshoe",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/26.jpg",
+            alt: "Evening lounge with green velvet sofas and a teal arched bar",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/27.jpg",
+            alt: "Clear-top tent lounge with burgundy scalloped arches and green drapery",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/29.jpg",
+            alt: "Burgundy scalloped food station with green drapery and floral wallpaper",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/32.webp",
+            alt: "Flower-shaped glass chandeliers above long pink and white reception tables",
+            caption: ""
+          },
+          {
+            url: "/projects/productions_gallery/33.webp",
+            alt: "Reception tables leading to a stage with a gray scenic backdrop and botanical oval panels",
+            caption: ""
+          }
+        ]
+      }
+    ]
   }
 }
 
@@ -701,5 +886,15 @@ export const getProject = (slug: string): Project | undefined => {
 
 export const getAllProjects = (): Project[] => {
   return Object.values(projects);
-} 
- 
+}
+
+export const getCoverImage = (project: Pick<Project, 'coverImage' | 'imageGroups'>) =>
+  project.coverImage ?? project.imageGroups[0]?.images[0]
+
+// Projects without a year always sort last
+export const sortProjectsByYear = (list: Project[], order: 'newest' | 'oldest'): Project[] =>
+  [...list].sort((a, b) => {
+    if (!a.year || !b.year) return Number(!a.year) - Number(!b.year)
+    const diff = parseInt(a.year) - parseInt(b.year)
+    return order === 'newest' ? -diff : diff
+  })

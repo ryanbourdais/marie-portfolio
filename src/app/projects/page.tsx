@@ -3,27 +3,14 @@ import { Button } from '../components/ui/button'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Filter, ArrowRight, ArrowUpDown } from 'lucide-react'
-import { getAllProjects } from '@/data/projects'
+import { getAllProjects, getCoverImage, sortProjectsByYear, type Project } from '@/data/projects'
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-interface ProjectCardProps {
-  id: string
-  title: string
-  category: string
-  description: string
-  imageGroups: {
-    layout: 'stack' | 'row'
-    images: {
-      url: string
-      alt: string
-    }[]
-  }[]
-}
+type ProjectCardProps = Pick<Project, 'id' | 'title' | 'category' | 'coverImage' | 'imageGroups'>
 
-const ProjectCard = ({ title, category, description, id, imageGroups }: ProjectCardProps) => {
-  // Get the first image from the first image group
-  const thumbnailImage = imageGroups[0]?.images[0]
+const ProjectCard = ({ title, category, id, coverImage, imageGroups }: ProjectCardProps) => {
+  const thumbnailImage = getCoverImage({ coverImage, imageGroups })
 
   return (
     <motion.div
@@ -55,19 +42,6 @@ const ProjectCard = ({ title, category, description, id, imageGroups }: ProjectC
 
 type SortOption = 'newest' | 'oldest'
 
-const sortProjects = (projects: any[], sortBy: SortOption) => {
-  return [...projects].sort((a, b) => {
-    switch (sortBy) {
-      case 'newest':
-        return parseInt(b.year) - parseInt(a.year)
-      case 'oldest':
-        return parseInt(a.year) - parseInt(b.year)
-      default:
-        return 0
-    }
-  })
-}
-
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState("All Projects")
   const [sortBy, setSortBy] = useState<SortOption>('newest')
@@ -89,7 +63,8 @@ export default function ProjectsPage() {
   const categories = [
     "All Projects",
     "Residential",
-    "Commercial"
+    "Commercial",
+    "Productions"
   ]
 
   const sortOptions: { value: SortOption; label: string }[] = [
@@ -107,7 +82,7 @@ export default function ProjectsPage() {
         return project.category === selectedCategory
       })
   
-  const sortedProjects = sortProjects(filteredProjects, sortBy)
+  const sortedProjects = sortProjectsByYear(filteredProjects, sortBy)
 
   return (
     <div className="pt-20">
@@ -215,7 +190,7 @@ export default function ProjectsPage() {
                     id={project.id}
                     title={project.title}
                     category={project.category}
-                    description={project.description}
+                    coverImage={project.coverImage}
                     imageGroups={project.imageGroups}
                   />
                 ))}

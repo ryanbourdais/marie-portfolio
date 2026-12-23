@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { Button } from './ui/button'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-import { getAllProjects } from '@/data/projects'
+import { getAllProjects, getCoverImage, sortProjectsByYear } from '@/data/projects'
 
 interface ProjectCardProps {
   title: string
@@ -38,13 +38,12 @@ const ProjectCard = ({ title, category, imageUrl, description, slug }: ProjectCa
 export default function FeaturedProjects() {
   // Get all projects and sort by year (most recent first)
   const allProjects = getAllProjects()
-  const recentProjects = allProjects
-    .sort((a, b) => parseInt(b.year) - parseInt(a.year))
+  const recentProjects = sortProjectsByYear(allProjects, 'newest')
     .slice(0, 3)
     .map(project => ({
       title: project.title,
       category: project.category,
-      imageUrl: project.imageGroups[0]?.images[0]?.url || '/images/placeholder.jpg',
+      imageUrl: getCoverImage(project)?.url || '/images/placeholder.jpg',
       description: project.description,
       slug: project.id
     }))

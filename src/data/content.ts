@@ -4,7 +4,7 @@ export const siteConfig = {
   contact: {
     email: "frenchmarie10@gmail.com",
     phone: "(225) 202-8227",
-    location: "New Orleans, LA",
+    location: "Covington, LA",
     availability: "Mon - Fri, 9am - 5pm CST"
   },
   social: {

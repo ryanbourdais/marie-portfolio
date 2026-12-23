@@ -19,8 +19,8 @@ export default function CallToAction() {
     {
       icon: <MapPin className="w-5 h-5" />,
       label: "Location",
-      value: "Greater New Orleans Area, LA",
-      href: "https://maps.google.com/?q=New_Orleans,LA"
+      value: "Covington, LA",
+      href: "https://maps.google.com/?q=Covington,LA"
     }
   ]
 

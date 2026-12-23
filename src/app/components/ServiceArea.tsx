@@ -4,7 +4,7 @@ import { MapPin, Globe, Car } from 'lucide-react'
 
 const locations = [
   {
-    city: "New Orleans",
+    city: "Covington",
     province: "LA",
     type: "Current Location",
     info: "Immediately available",
@@ -37,7 +37,7 @@ export function ServiceArea() {
         >
           <h2 className="text-3xl font-bold mb-4">Location Preferences</h2>
           <p className="text-gray-600">
-            Based in New Orleans, open to opportunities in the GNO and remote positions across the United States.
+            Based in Covington, open to opportunities in the GNO and remote positions across the United States.
           </p>
         </motion.div>
 

@@ -3,10 +3,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { useState, useRef, useEffect } from 'react'
+import { Fragment, useState, useRef, useEffect } from 'react'
 import { Lightbox } from '@/app/components/ui/lightbox'
+import { CollageGallery } from '@/app/components/CollageGallery'
 import { DrawingViewer } from '@/app/components/ui/drawing-viewer'
-import { Project } from '@/data/projects'
+import { Project, getCoverImage } from '@/data/projects'
 import { cn } from '@/lib/utils'
 
 interface ProjectContentProps {
@@ -46,8 +47,8 @@ export function ProjectContent({ project }: ProjectContentProps) {
     setLightboxOpen(true)
   }
 
-  // Get the first image from the first image group for the hero
-  const heroImage = project.imageGroups[0]?.images[0]
+  const heroImage = getCoverImage(project)
+  const hasGallery = project.imageGroups.some(group => group.layout === 'gallery')
 
   return (
     <div className="pt-20">
@@ -82,11 +83,12 @@ export function ProjectContent({ project }: ProjectContentProps) {
               {project.title}
             </h1>
             <div className="flex gap-4 text-white/90">
-              <span>{project.category}</span>
-              <span>•</span>
-              <span>{project.location}</span>
-              <span>•</span>
-              <span>{project.year}</span>
+              {[project.category, project.location, project.year].filter(Boolean).map((detail, index) => (
+                <span key={index} className="flex gap-4">
+                  {index > 0 && <span>•</span>}
+                  <span>{detail}</span>
+                </span>
+              ))}
             </div>
           </div>
         </div>
@@ -94,10 +96,10 @@ export function ProjectContent({ project }: ProjectContentProps) {
 
       {/* Content */}
       <div className="container mx-auto px-4 py-12">
-        <div className="max-w-4xl mx-auto space-y-8">
+        <div className={cn("mx-auto space-y-8", hasGallery ? "max-w-6xl" : "max-w-4xl")}>
           <section>
-            <h2 className="text-2xl font-bold mb-4">Project Overview</h2>
-            <p className="text-gray-600">{project.description}</p>
+            <h2 className="text-2xl font-bold mb-4">{project.overviewTitle ?? 'Project Overview'}</h2>
+            <p className="text-gray-600 max-w-4xl">{project.description}</p>
           </section>
 
           {/* Collaborators Section */}
@@ -137,10 +139,15 @@ export function ProjectContent({ project }: ProjectContentProps) {
 
           {/* Image Gallery */}
           <section className="space-y-8">
-            {project.imageGroups.map((group, groupIndex) => (
-              <>
+            {project.imageGroups.map((group, groupIndex) => group.layout === 'gallery' ? (
+              <CollageGallery
+                key={groupIndex}
+                images={group.images}
+                onImageClick={(imageIndex) => openLightbox(groupIndex, imageIndex)}
+              />
+            ) : (
+              <Fragment key={groupIndex}>
                 <div 
-                  key={groupIndex} 
                   className={cn(
                     "space-y-4",
                     group.layout === 'row' && `space-y-0 grid ${group.images.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-4`
@@ -169,18 +176,24 @@ export function ProjectContent({ project }: ProjectContentProps) {
                           )}
                         />
                       </div>
-                      <figcaption className="text-sm text-gray-500">
-                        {image.caption}
-                      </figcaption>
+                      {image.caption && (
+                        <figcaption className="text-sm text-gray-500">
+                          {image.caption}
+                        </figcaption>
+                      )}
                     </figure>
                   ))}
                 </div>
-                {groupIndex === 0 && (
+                {groupIndex === 0 && project.imageGroups.length > 1 && (
                   <hr className="border-t-2 border-gray-300 my-16" />
                 )}
-              </>
+              </Fragment>
             ))}
           </section>
+
+          {project.footnote && (
+            <p className="text-sm text-gray-500">{project.footnote}</p>
+          )}
 
           {project.technicalDrawings && (
             <section>
